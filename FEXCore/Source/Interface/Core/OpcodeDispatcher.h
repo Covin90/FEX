@@ -1668,8 +1668,8 @@ private:
   }
 
   [[nodiscard]]
-  static bool IsNonTSOReg(MemoryAccessType Access, uint8_t Reg) {
-    return Access == MemoryAccessType::DEFAULT && Reg == X86State::REG_RSP;
+  bool IsNonTSOReg(MemoryAccessType Access, uint8_t Reg) const {
+    return Access == MemoryAccessType::DEFAULT && (Reg == X86State::REG_RSP || (Reg == X86State::REG_RBP && FramePointerNonTSO));
   }
 
   AddressMode DecodeAddress(const X86Tables::DecodedOp& Op, const X86Tables::DecodedOperand& Operand, MemoryAccessType AccessType, bool IsLoad);
@@ -2642,6 +2642,7 @@ private:
   // XCHG ops that would patch code are replaced with a hook that performs the write and manually invalidates
   // the target address.
   bool IsMonoBackpatcherBlock {false};
+  bool FramePointerNonTSO {false};
   IROp_IRHeader* CurrentHeader {};
 
   [[nodiscard]]

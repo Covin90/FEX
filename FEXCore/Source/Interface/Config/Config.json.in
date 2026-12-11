@@ -630,6 +630,15 @@
           "Only affects REP MOVS and REP STOS instructions"
         ]
       },
+      "FramePointerNonTSO": {
+        "Type": "bool",
+        "Default": "false",
+        "AffectsCodeGen": "true",
+        "Desc": [
+          "Treats RBP-based memory accesses like RSP-based ones (no TSO atomics).",
+          "Assumes frame-pointer slots are thread-private; unsafe if code uses RBP as a general pointer to shared data."
+        ]
+      },
       "HalfBarrierTSOEnabled": {
         "Type": "bool",
         "Default": "true",
